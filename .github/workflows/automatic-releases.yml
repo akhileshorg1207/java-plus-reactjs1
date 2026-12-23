@@ -1,0 +1,26 @@
+name: automated-release-scan
+
+on:
+  push:
+    tags:
+      - "**"
+
+permissions:
+  contents: read
+  actions: read
+  security-events: read
+
+jobs:
+  scan:
+    name: Code Monitoring (v2 smctl)
+    # Skip tag deletions and force-moved tags; the action does not filter these itself.
+    if: ${{ github.event.created && !github.event.deleted }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: digicert/digicert-code-monitoring-action@feature/smctl-release-resolve
+        with:
+          host: "https://lucila-brashier-paxton.ngrok-free.dev"
+          api-key: ${{ secrets.STAGEAZ_API_KEY }}
+          name: "Release-from-tag"
+          with-release: "true"
+          digicert-cdn: "https://lucila-brashier-paxton.ngrok-free.dev/local-cdn"
