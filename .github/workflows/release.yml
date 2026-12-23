@@ -1,0 +1,21 @@
+name: DigiCert release scan (resolve test)
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: digicert/digicert-code-monitoring-action@feature/smctl-release-resolve
+        with:
+          host: "https://lucila-brashier-paxton.ngrok-free.dev"
+          api-key: ${{ secrets.STAGEAZ_API_KEY }}
+          with-release: true
+          # Only until the CDN smctl ships `release resolve`:
+          # digicert-cdn: https://github.com/<owner>/<repo>/releases/download/<smctl-tag>
